@@ -1,0 +1,182 @@
+  :root {
+    --dark: #374151;
+    --darker: #1f2937;
+    --darkest: #111827;
+    --gray: #6b7280;
+    --light: #eee;
+    --pink: #ec4899;
+    --purple: #8b5cf6;
+  }
+  
+  * {
+    box-sizing: border-box;
+    margin: 0;
+    font-family:'Gill Sans', 'Gill Sans MT', Calibri, 'Trebuchet MS', sans-serif;
+  }
+  
+  body {
+    display: flex;
+    flex-direction: column;
+    min-height: 100vh;
+    background: rgb(193, 238, 179);
+    color: rgba(91, 150, 111, 0.776); /* Adjusted alpha value */
+  }
+  
+  header {
+    padding: 2rem 1rem;
+    max-width: 800px;
+    width: 100%;
+    margin: 0 auto;
+  }
+  
+  header h1 {
+    font-size: 2.5rem;
+    font-weight: 300;
+    color: blue;
+    margin-bottom: 1rem;
+    animation: fadeIn 1s ease; /* Add animation */
+  }
+  
+  #new-task-form {
+    display: flex;
+    animation: slideInFromRight 1s ease; /* Add animation */
+  }
+  
+  input,
+  button {
+    appearance: none;
+    border: none;
+    outline: none;
+    background: none;
+  }
+  
+  #new-task-input {
+    flex: 1 1 0%;
+    background-image: linear-gradient(to right, var(--pink), var(--purple));
+    padding: 1rem;
+    border-radius: 1rem;
+    margin-right: 1rem;
+    color: var(--light);
+    font-size: 1.25rem;
+  }
+  
+  #new-task-input::placeholder {
+    color: yellow;
+  }
+  
+  #new-task-submit {
+    color: var(--pink);
+    font-size: 1.25rem;
+    font-weight: 700;
+    background-image: linear-gradient(to right, var(--pink), var(--purple));
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    cursor: pointer;
+    transition: 0.4s;
+  }
+  
+  #new-task-submit:hover {
+    opacity: 0.8;
+  }
+  
+  #new-task-submit:active {
+    opacity: 0.6;
+  }
+  
+  main {
+    flex: 1 1 0%;
+    padding: 2rem 1rem;
+    max-width: 800px;
+    width: 100%;
+    margin: 0 auto;
+  }
+  
+  .task-list {
+    padding: 1rem;
+  }
+  
+  .task-list h2 {
+    font-size: 2.5rem;
+    font-weight: 300;
+    color: rgba(163, 5, 5, 0.826);
+    margin-bottom: 1rem;
+  }
+  
+  .task-list .task {
+    display: flex;
+    justify-content: space-between;
+    background-color: black;
+    padding: 1rem;
+    border-radius: 1rem;
+    margin-bottom: 1rem;
+    animation: slideInFromLeft 1s ease; /* Add animation */
+  }
+  
+  .task-list .task .content {
+    flex: 1 1 0%;
+  }
+  
+  .task-list .task .content .text {
+    color: white;
+    font-size: 1.523rem;
+    width: 100%;
+    display: block;
+    transition: 0.4s;
+  }
+  
+  .task-list .task .content .text:not(:read-only) {
+    color: var(--pink);
+  }
+  
+  .task-list .task .actions {
+    display: flex;
+    margin: 0 -0.5rem;
+  }
+  
+  .task-list .task .actions button {
+    cursor: pointer;
+    margin: 0 0.5rem;
+    font-size: 1.125rem;
+    font-weight: 700;
+    text-transform: uppercase;
+    transition: 0.4s;
+  }
+  
+  .task-list .task .actions .edit {
+    background-image: linear-gradient(to right, var(--pink), var(--purple));
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+  }
+  
+  .task-list .task .actions .delete {
+    color: crimson;
+  }
+
+  /* Add some animations */
+@keyframes fadeIn {
+    from {
+      opacity: 0;
+    }
+    to {
+      opacity: 1;
+    }
+  }
+  
+  @keyframes slideInFromLeft {
+    from {
+      transform: translateX(-100%);
+    }
+    to {
+      transform: translateX(0);
+    }
+  }
+  
+  @keyframes slideInFromRight {
+    from {
+      transform: translateX(100%);
+    }
+    to {
+      transform: translateX(0);
+    }
+  }
+  
